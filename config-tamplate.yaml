@@ -1,0 +1,107 @@
+esphome:
+
+  name: lamp_temperature_monitor
+
+
+
+preferences:
+
+    flash_write_interval: 1min
+
+
+
+esp32:
+
+  board: esp32dev
+
+  framework:
+
+    type: esp-idf
+
+
+
+# Enable logging
+
+logger:
+
+
+
+# Enable Home Assistant API
+
+api:
+
+  encryption:
+
+    key: "YOUR_API_KEY"
+
+
+
+ota:
+
+  - platform: YOUR_PLATFORM_NAME
+
+    password: "YOUR_OTA_PASSWORD"
+
+
+
+wifi:
+
+  ssid: "YOUR_WIFI_SSID"
+
+  password: "YOUR_WIFI_PASSWORD"
+
+
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+
+  ap:
+
+    ssid: "YOUR_ACSESS_POINT"
+
+    password: "ACSESS_POINT_PASSWORD"
+
+
+
+switch:
+
+  - platform: gpio
+
+    pin: 21 # example you can choose gpio 25, 26, 27, 32, 33 for stable signal
+
+    name: "Lampu 1"
+
+    restore_mode: RESTORE_DEFAULT_OFF
+
+  - platform: gpio
+
+    pin: 18 # example you can choose gpio 25, 26, 27, 32, 33 for stable signal
+
+    name: "Lampu 2"
+
+    restore_mode: RESTORE_DEFAULT_OFF
+
+
+
+sensor:
+
+  - platform: dht
+
+    pin: 4 # recommended
+
+    model: DHT11 # or another DHT type
+
+    temperature:
+
+      name: "Room Temperature"
+
+    humidity:
+
+      name: "Room Humidity"
+
+    update_interval: 60s
+
+
+
+captive_portal:
+
+    
